@@ -2,9 +2,9 @@
 
 Aplicativo web para um professor registrar e consultar a frequência dos alunos. Desenvolvido em Flutter para o teste prático da DemandaNet Educação.
 
-> **Situação atual:** em desenvolvimento. O fluxo principal funciona: escolher a turma e a data, preencher a frequência, salvar, consultar no histórico e editar. Falta publicar e finalizar o PWA.
+> **Situação atual:** em desenvolvimento. O fluxo principal funciona: escolher a turma e a data, preencher a frequência, salvar, consultar no histórico e editar. O aplicativo está publicado. Falta validar a instalação como PWA.
 
-**Link do aplicativo:** ainda não publicado.
+**Link do aplicativo:** https://maisummatheus.github.io/diario-frequencia/
 
 As regras seguidas no projeto estão em [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md).
 
@@ -31,6 +31,20 @@ flutter build web
 ```
 
 Os arquivos finais ficam na pasta `build/web`.
+
+## Como publicar
+
+O aplicativo fica no GitHub Pages, que entrega a branch `gh-pages`. Essa branch guarda somente os arquivos da versão web. O código fica na branch `main`.
+
+1. Gerar a versão web com o caminho do endereço publicado:
+
+   ```powershell
+   flutter build web --base-href /diario-frequencia/
+   ```
+
+2. Enviar o conteúdo de `build/web` para a branch `gh-pages`.
+
+O `--base-href` é necessário porque o aplicativo fica em uma subpasta do endereço, e não na raiz.
 
 ## Organização do código
 
@@ -61,6 +75,9 @@ Os arquivos finais ficam na pasta `build/web`.
 | Manter o Flutter 3.44.6 | Evita que uma atualização cause problemas perto da entrega |
 | Usar `package:flutter/material.dart` | É o pacote visual que acompanha a versão instalada |
 | Controlar o estado com `setState` | O aplicativo é pequeno e não precisa de outra biblioteca |
+| Publicar no GitHub Pages | É gratuito, usa HTTPS e aproveita o mesmo repositório |
+| Usar um nome curto, "Frequência", embaixo do ícone | O nome completo poderia aparecer cortado no celular |
+| Ter uma versão do ícone com mais margem | O Android pode cortar o ícone em círculo |
 
 ### Dados e regras
 
@@ -94,7 +111,15 @@ Os arquivos finais ficam na pasta `build/web`.
 
 ## Instalação como PWA
 
-Ainda não validada. O projeto já tem o arquivo `web/manifest.json` e os ícones padrão do Flutter. Faltam o nome e o ícone definitivos e a publicação em HTTPS. Depois da validação, esta seção informará o navegador utilizado e como instalar.
+> A instalação ainda não foi validada em um aparelho. Depois do teste, esta seção informará o navegador utilizado.
+
+O nome, o ícone e o endereço HTTPS estão prontos. Para instalar, abra o link do aplicativo e siga o caminho do seu aparelho:
+
+- **Computador, no Chrome:** botão de instalar, no fim da barra de endereço.
+- **Android, no Chrome:** menu e depois "Instalar app" ou "Adicionar à tela inicial".
+- **iPhone, no Safari:** "Compartilhar" e depois "Adicionar à Tela de Início".
+
+O aplicativo precisa de internet para abrir. O funcionamento offline está fora do escopo do teste.
 
 ## Uso de IA
 
@@ -125,6 +150,9 @@ Verificações feitas no navegador com o apoio do Claude Code, exceto quando ind
 | 10/12/2026 | Falha de armazenamento simulada | Avisou o problema, sem mostrar sucesso |
 | 10/12/2026 | Abrir e editar uma chamada pelo histórico | Atualizou o resumo, sem duplicar a chamada |
 | 10/12/2026 | Larguras de celular e de computador, entre 320 e 1280 pixels | Sem cortes e sem rolagem horizontal |
+| 10/12/2026 | Nome e ícones do aplicativo, no servidor local | Corretos nos tamanhos declarados |
+| 10/12/2026 | Link publicado: salvar uma chamada, atualizar a página e abrir o histórico | Funcionou, com os dados salvos |
+| 10/12/2026 | Abrir o endereço com `http` | Foi levado para o HTTPS |
 
 As larguras foram simuladas no computador. Ainda falta testar em um celular real.
 
@@ -134,8 +162,6 @@ Também foram executados `flutter analyze`, sem problemas encontrados, e `flutte
 
 Pendências:
 
-- Nome e ícone definitivos do aplicativo
-- Publicação em link HTTPS
 - Validação da instalação como PWA
 - Teste em um celular real
 - Teste das mensagens exibidas quando os dados não podem ser carregados
@@ -161,4 +187,11 @@ Limitações:
 - **O que foi feito:** dados fictícios em JSON, modelos com as regras, salvamento no navegador e telas de Turmas, Chamada e Histórico.
 - **Decisões tomadas:** regras nos modelos, uma chave por turma e data, uso de `setState` e `shared_preferences`, e a mesma tela para criar e editar uma chamada.
 - **Regras atendidas:** R01 a R18, R22 a R26 e R31 a R33. Em parte: R20 (falta um celular real), R21 (falta publicar e finalizar o PWA), R27 (falta o link), R28, R29 e R30 (serão revisadas na entrega).
+- **O que ficou pendente:** os itens da seção "Limitações e pendências".
+
+### 10/12/2026: nome, ícone e publicação
+
+- **O que foi feito:** nome e ícone do aplicativo e publicação em link HTTPS.
+- **Decisões tomadas:** GitHub Pages para a publicação, nome curto embaixo do ícone e versão do ícone com margem.
+- **Regras atendidas:** R27. Em parte: R20 (falta um celular real) e R21 (falta validar a instalação).
 - **O que ficou pendente:** os itens da seção "Limitações e pendências".
