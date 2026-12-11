@@ -9,6 +9,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Textos prontos do Flutter em português, como os do calendário.
+  flutter_localizations:
+    sdk: flutter
   # Guarda as chamadas no armazenamento do navegador.
   shared_preferences: ^2.5.6
 
