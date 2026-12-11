@@ -172,17 +172,60 @@ class _TelaChamadaState extends State<TelaChamada> {
     );
   }
 
+  // Rodapé com o aviso de pendentes e o botão de salvar.
   Widget _montarBotaoSalvar(Chamada chamada) {
-    return Center(
-      // Faz a barra ter só a altura do botão, e não a tela toda.
-      heightFactor: 1,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 700),
-        width: double.infinity,
-        padding: const EdgeInsets.all(16),
-        child: FilledButton(
-          onPressed: () => _salvar(chamada),
-          child: const Text('Salvar chamada'),
+    final pendentes = chamada.totalNaoInformados;
+
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(top: BorderSide(color: Color(0xFFE1E3EC))),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Center(
+          // Faz a barra ter só a altura do conteúdo, e não a tela toda.
+          heightFactor: 1,
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 700),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Avisa antes do clique quantos alunos ainda faltam.
+                if (pendentes > 0)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      pendentes == 1
+                          ? 'Falta informar 1 aluno'
+                          : 'Falta informar $pendentes alunos',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Cores.textoClaro),
+                    ),
+                  ),
+                // O botão fica sempre ativo. Com pendências, o clique mostra
+                // a mensagem do que falta, como pede a regra R12.
+                FilledButton.icon(
+                  onPressed: () => _salvar(chamada),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Cores.azul,
+                    padding: const EdgeInsets.symmetric(vertical: 18),
+                    textStyle: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  icon: const Icon(Icons.check),
+                  label: const Text('Salvar chamada'),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -201,7 +244,7 @@ class _TelaChamadaState extends State<TelaChamada> {
     }
 
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       children: [
         for (final registro in chamada.registros)
           LinhaAluno(
