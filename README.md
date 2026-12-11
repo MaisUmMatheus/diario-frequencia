@@ -24,6 +24,14 @@ flutter pub get
 flutter run -d chrome
 ```
 
+## Como rodar os testes
+
+```bash
+flutter test
+```
+
+Os testes unitários ficam em `test/chamada_test.dart` e conferem as regras dos modelos, sem abrir as telas.
+
 ## Como gerar a versão web
 
 ```bash
@@ -56,6 +64,7 @@ O `--base-href` é necessário porque o aplicativo fica em uma subpasta do ender
 | `lib/telas/` | Turmas, Chamada e Histórico |
 | `lib/componentes/` | Partes visuais usadas pelas telas |
 | `lib/utilidades/` | Funções de apoio, como a formatação da data e as cores |
+| `test/` | Testes unitários das regras |
 
 ## Bibliotecas principais
 
@@ -90,6 +99,7 @@ O `--base-href` é necessário porque o aplicativo fica em uma subpasta do ender
 | A justificativa é apagada quando a situação muda | Evita salvar justificativa para Presente ou Falta |
 | Data futura é bloqueada no calendário e no modelo | O calendário orienta o professor e o modelo garante a regra |
 | O nome do professor é fixo e fictício | Há um único professor, já identificado, sem login |
+| Testes unitários só nos modelos | As regras ficam nos modelos, então dá para testá-las sem abrir telas. Telas e salvamento foram verificados manualmente |
 
 ### Salvamento
 
@@ -193,6 +203,21 @@ As larguras foram simuladas no computador e conferidas em um celular Android rea
 
 Também foram executados `flutter analyze`, sem problemas encontrados, e `flutter build web`, concluído sem erros.
 
+### Testes automatizados
+
+O teste considera os testes automatizados opcionais. Foram criados 6 testes unitários das regras principais, todos aprovados com `flutter test`:
+
+| Teste | Regra |
+|---|---|
+| A hora é descartada e a chamada guarda só o dia | R10 |
+| Mesma turma e mesmo dia geram o mesmo identificador | R06 |
+| Justificativa só com espaços não permite salvar | R13 |
+| Data de amanhã é bloqueada | R09 |
+| A justificativa é gravada só para falta justificada | R14 e R26 |
+| Salvar e reabrir devolve a mesma chamada | R07 e R26 |
+
+Para conferir que os testes detectam erros, a regra da justificativa foi quebrada de propósito: o teste correspondente falhou e voltou a passar depois que a regra foi restaurada.
+
 ## Limitações e pendências
 
 Pendências:
@@ -204,7 +229,7 @@ Limitações:
 - As chamadas ficam somente no navegador e no aparelho em que foram salvas. A sincronização está fora do escopo do teste.
 - Limpar os dados do navegador apaga as chamadas.
 - Marcações não salvas são perdidas ao mudar a data ou sair da tela. O teste não exige salvamento automático.
-- Não há testes automatizados. O teste os considera opcionais, e as regras foram verificadas manualmente, como registrado acima.
+- Os testes automatizados cobrem só as regras dos modelos. As telas e o salvamento no navegador foram verificados manualmente.
 - A ordem alfabética é simples: um nome iniciado por letra acentuada apareceria no fim da lista. Nenhum nome dos dados atuais começa assim.
 
 ## Histórico de sessões
@@ -232,7 +257,7 @@ Limitações:
 
 ### 11/12/2026: design novo e instalação
 
-- **O que foi feito:** novo visual das três telas, barra de abas e validação da instalação no Android, no iPhone e no Windows.
+- **O que foi feito:** novo visual das três telas, barra de abas, validação da instalação no Android, no iPhone e no Windows e testes unitários das regras.
 - **Decisões tomadas:** cores em um só arquivo, uma cor por situação, aviso de alunos pendentes, histórico separado por data e nenhuma regra a mais.
-- **Regras atendidas:** R21 e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. R20 foi conferida no celular com o design novo, e R30 foi revisada para a entrega.
+- **Regras atendidas:** R21 e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. R20 foi conferida no celular com o design novo, e R30 foi revisada para a entrega. Testes unitários criados para R06, R07, R09, R10, R13, R14 e R26.
 - **O que ficou pendente:** nada. As limitações estão na seção "Limitações e pendências".
