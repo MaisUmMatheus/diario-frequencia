@@ -8,18 +8,16 @@ class Chamada {
   final DateTime data;
   final List<RegistroAluno> registros;
 
-  // Cria uma chamada nova, com um registro para cada aluno da turma.
-  // A hora é descartada, porque a chamada vale para o dia inteiro (R10).
+  // Chamada nova: um registro por aluno e sem a hora, porque vale para o dia inteiro (R10).
   Chamada.nova({required this.turma, required DateTime data})
     : data = DateTime(data.year, data.month, data.day),
       registros = turma.alunos.map((aluno) => RegistroAluno(aluno)).toList() {
-    // Coloca os alunos em ordem alfabética (R03).
+    // Ordem alfabética (R03).
     registros.sort((a, b) => a.aluno.nome.compareTo(b.aluno.nome));
   }
 
   // Recria uma chamada salva a partir do JSON.
   factory Chamada.fromJson(Map<String, dynamic> json, Turma turma) {
-    // Começa com uma chamada nova e depois preenche cada aluno.
     final chamada = Chamada.nova(
       turma: turma,
       data: DateTime.parse(json['data'] as String),
@@ -30,18 +28,15 @@ class Chamada {
         (registro) => registro.aluno.id == item['alunoId'],
       );
       registro.mudarSituacao(Situacao.values.byName(item['situacao']));
-      // "??" usa o valor da direita quando o da esquerda é null.
       registro.justificativa = item['justificativa'] ?? '';
     }
 
     return chamada;
   }
 
-  // Data no formato 2026-12-10, usado para salvar.
   String get _dataParaSalvar => data.toIso8601String().substring(0, 10);
 
   // Identifica a chamada pela turma e pela data (R06).
-  // Duas chamadas da mesma turma no mesmo dia têm sempre o mesmo id.
   String get id => '${turma.id}_$_dataParaSalvar';
 
   // Prepara a chamada para ser salva, com tudo o que a R26 pede.
@@ -53,7 +48,6 @@ class Chamada {
     };
   }
 
-  // Conta quantos alunos estão em uma situação.
   int _contar(Situacao situacao) {
     return registros.where((registro) => registro.situacao == situacao).length;
   }
@@ -61,7 +55,6 @@ class Chamada {
   // Totais mostrados na tela (R15).
   int get totalPresentes => _contar(Situacao.presente);
 
-  // Ausentes soma os dois tipos de falta.
   int get totalAusentes =>
       _contar(Situacao.falta) + _contar(Situacao.faltaJustificada);
 
@@ -73,7 +66,6 @@ class Chamada {
 
   // Procura o que impede a chamada de ser salva (R09, R12 e R13).
   // Devolve a mensagem do problema, ou null se estiver tudo certo.
-  // O "?" em "String?" indica que o resultado pode ser null (vazio).
   String? verificarPendencias() {
     if (dataEhFutura) {
       return 'Não é possível fazer chamada em uma data futura.';

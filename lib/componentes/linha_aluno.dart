@@ -10,7 +10,6 @@ import 'botao_situacao.dart';
 class LinhaAluno extends StatelessWidget {
   final RegistroAluno registro;
 
-  // Funções recebidas da tela, chamadas quando o professor muda algo.
   final void Function(Situacao) aoMudarSituacao;
   final void Function(String) aoMudarJustificativa;
 
@@ -38,7 +37,7 @@ class LinhaAluno extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // "Wrap" passa a etiqueta para baixo do nome se faltar espaço.
+            // Passa a etiqueta para baixo do nome se faltar espaço (R20).
             Wrap(
               spacing: 8,
               runSpacing: 4,
@@ -55,8 +54,7 @@ class LinhaAluno extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            // "IntrinsicHeight" deixa os três botões com a mesma altura,
-            // mesmo quando o texto de um deles ocupa duas linhas.
+            // Mesma altura nos três botões, mesmo com texto em duas linhas.
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -72,7 +70,7 @@ class LinhaAluno extends StatelessWidget {
                 ],
               ),
             ),
-            // O campo só aparece quando a falta é justificada.
+            // O campo só aparece para falta justificada (R13).
             if (registro.situacao == Situacao.faltaJustificada)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
@@ -93,8 +91,7 @@ class LinhaAluno extends StatelessWidget {
     );
   }
 
-  // Monta um botão de situação. Fica preenchido se for a situação atual.
-  // "Expanded" divide a largura igualmente entre os três botões.
+  // Botão de uma situação, preenchido se for a atual.
   Widget _montarOpcao(Situacao situacao, Color cor) {
     return Expanded(
       child: BotaoSituacao(
@@ -106,7 +103,6 @@ class LinhaAluno extends StatelessWidget {
     );
   }
 
-  // Etiqueta cinza "Não informado", ao lado do nome.
   Widget _montarEtiquetaPendente() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -121,7 +117,6 @@ class LinhaAluno extends StatelessWidget {
     );
   }
 
-  // Borda marrom do campo de justificativa. A largura muda ao digitar.
   OutlineInputBorder _bordaJustificativa(double largura) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),

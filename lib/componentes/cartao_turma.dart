@@ -7,7 +7,6 @@ import '../utilidades/cores.dart';
 class CartaoTurma extends StatelessWidget {
   final Turma turma;
 
-  // Função recebida da tela, chamada quando o professor toca no cartão.
   final VoidCallback aoTocar;
 
   const CartaoTurma({super.key, required this.turma, required this.aoTocar});
@@ -27,7 +26,6 @@ class CartaoTurma extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      // "clipBehavior" faz o efeito do toque respeitar os cantos redondos.
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: aoTocar,
@@ -55,8 +53,7 @@ class CartaoTurma extends StatelessWidget {
                           color: Cores.textoClaro,
                         ),
                         const SizedBox(width: 6),
-                        // "Flexible" deixa o texto quebrar a linha se faltar
-                        // espaço, em vez de passar da borda do cartão.
+                        // Quebra a linha se faltar espaço, sem passar da borda (R20).
                         Flexible(
                           child: Text(
                             '${turma.turno} · '
@@ -72,7 +69,6 @@ class CartaoTurma extends StatelessWidget {
                   ],
                 ),
               ),
-              // A seta mostra que o cartão pode ser tocado.
               const Icon(Icons.chevron_right),
             ],
           ),

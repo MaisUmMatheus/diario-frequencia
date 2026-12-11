@@ -9,15 +9,13 @@ import '../modelos/turma.dart';
 class ChamadaServico {
   final _armazenamento = SharedPreferencesAsync();
 
-  // Começo da etiqueta de toda chamada salva.
   static const _prefixo = 'chamada_';
 
-  // Etiqueta usada para guardar cada chamada, como "chamada_T01_2026-12-10".
+  // Chave de cada chamada, como "chamada_T01_2026-12-10".
   String _montarChave(Chamada chamada) => '$_prefixo${chamada.id}';
 
-  // Salva a chamada. Se já existir uma com a mesma etiqueta, ela é
-  // substituída. Assim há no máximo uma por turma e data (R06 e R07).
-  // Se o navegador recusar, o erro segue para a tela, que avisa o professor.
+  // Salva a chamada. A mesma chave substitui a anterior: no máximo uma por turma e data (R06 e R07).
+  // Se o navegador recusar, o erro segue para a tela, que avisa o professor (R17).
   Future<void> salvar(Chamada chamada) async {
     final texto = jsonEncode(chamada.toJson());
     await _armazenamento.setString(_montarChave(chamada), texto);
@@ -38,7 +36,7 @@ class ChamadaServico {
     final chamadas = <Chamada>[];
 
     for (final chave in await _armazenamento.getKeys()) {
-      // Ignora o que não for chamada. "continue" pula para a próxima chave.
+      // Ignora o que não for chamada.
       if (!chave.startsWith(_prefixo)) continue;
 
       final texto = await _armazenamento.getString(chave);
@@ -49,7 +47,7 @@ class ChamadaServico {
       chamadas.add(Chamada.fromJson(json, turma));
     }
 
-    // Compara as datas. Se forem iguais, usa o nome da turma.
+    // No mesmo dia, ordena pelo nome da turma.
     chamadas.sort((a, b) {
       final ordemDaData = b.data.compareTo(a.data);
       if (ordemDaData != 0) return ordemDaData;

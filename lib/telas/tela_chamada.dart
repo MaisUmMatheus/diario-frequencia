@@ -13,7 +13,6 @@ import '../utilidades/formatar_data.dart';
 class TelaChamada extends StatefulWidget {
   final Turma turma;
 
-  // Data em que a tela abre. Se não for informada, usa a data de hoje.
   final DateTime? dataInicial;
 
   const TelaChamada({super.key, required this.turma, this.dataInicial});
@@ -27,10 +26,8 @@ class _TelaChamadaState extends State<TelaChamada> {
 
   // Vinda da lista de turmas, a data inicial é a atual do dispositivo (R08).
   // Vinda do histórico, é a data da chamada escolhida.
-  // "late" permite usar "widget" aqui, porque o valor só é criado no uso.
   late DateTime _data = widget.dataInicial ?? DateTime.now();
 
-  // Fica "null" enquanto a chamada está sendo aberta.
   Chamada? _chamada;
   bool _deuErroAoAbrir = false;
 
@@ -43,7 +40,6 @@ class _TelaChamadaState extends State<TelaChamada> {
   // Abre a chamada da turma na data atual da tela: a salva ou uma nova (R07).
   Future<void> _abrirChamada() async {
     try {
-      // "widget.turma" é a turma recebida da tela anterior.
       final chamada = await _servico.abrir(widget.turma, _data);
       if (!mounted) return;
       setState(() => _chamada = chamada);
@@ -61,11 +57,9 @@ class _TelaChamadaState extends State<TelaChamada> {
       firstDate: DateTime(2000),
       // O último dia disponível é hoje, então o futuro fica bloqueado (R09).
       lastDate: DateTime.now(),
-      // Mensagem para quem digita uma data que não é permitida.
       errorInvalidText: 'Escolha uma data entre 2000 e hoje.',
     );
 
-    // "null" significa que o professor cancelou: nada muda.
     if (novaData == null || novaData == _chamada?.data) return;
     if (!mounted) return;
 
@@ -102,10 +96,8 @@ class _TelaChamadaState extends State<TelaChamada> {
     }
   }
 
-  // Mostra um aviso na parte de baixo da tela.
   void _mostrarMensagem(String texto, {required bool ehErro}) {
     final avisos = ScaffoldMessenger.of(context);
-    // Tira o aviso anterior, para o novo aparecer na hora.
     avisos.removeCurrentSnackBar();
     avisos.showSnackBar(
       SnackBar(
@@ -142,7 +134,6 @@ class _TelaChamadaState extends State<TelaChamada> {
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
                         child: ResumoTotais(chamada: chamada),
                       ),
-                    // A lista ocupa o resto da altura e rola sozinha.
                     Expanded(child: _montarLista(chamada)),
                   ],
                 ),
@@ -164,7 +155,6 @@ class _TelaChamadaState extends State<TelaChamada> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       icon: const Icon(Icons.calendar_month),
-      // O leitor de tela fala "Data da chamada" antes da data.
       label: Text(
         formatarData(_data),
         semanticsLabel: 'Data da chamada: ${formatarData(_data)}',
@@ -193,7 +183,6 @@ class _TelaChamadaState extends State<TelaChamada> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Avisa antes do clique quantos alunos ainda faltam.
                 if (pendentes > 0)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
@@ -231,7 +220,6 @@ class _TelaChamadaState extends State<TelaChamada> {
     );
   }
 
-  // Escolhe o que mostrar: erro, espera ou a lista de alunos.
   Widget _montarLista(Chamada? chamada) {
     if (_deuErroAoAbrir) {
       return const Center(
@@ -248,12 +236,10 @@ class _TelaChamadaState extends State<TelaChamada> {
       children: [
         for (final registro in chamada.registros)
           LinhaAluno(
-            // A chave identifica a linha pela chamada e pelo aluno.
-            // Se a data mudar, a linha é refeita do zero e não aproveita
-            // o texto digitado em outro dia.
+            // Chave por chamada e aluno: ao trocar a data, a linha é refeita e não
+            // aproveita o texto digitado em outro dia.
             key: ValueKey('${chamada.id}-${registro.aluno.id}'),
             registro: registro,
-            // Usa setState porque muda os botões e os totais.
             aoMudarSituacao: (situacao) {
               setState(() => registro.mudarSituacao(situacao));
             },

@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 
 // Cores do aplicativo, guardadas em um só lugar.
-// Para trocar uma cor, basta mudar aqui, e todas as telas acompanham.
 class Cores {
-  // Azul do cabeçalho e dos botões, parecido com o do ícone.
   static const azul = Color(0xFF2F3E9E);
 
-  // Fundo cinza bem claro, atrás dos cartões.
   static const fundo = Color(0xFFF4F5FA);
 
   // Cores de cada situação, usadas nos botões e nos totais.

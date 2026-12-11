@@ -29,7 +29,6 @@ class BotaoSituacao extends StatelessWidget {
       style: const TextStyle(fontSize: 14, height: 1.2),
     );
 
-    // "Semantics" avisa o leitor de tela qual opção está escolhida.
     return Semantics(
       selected: escolhido,
       child: escolhido

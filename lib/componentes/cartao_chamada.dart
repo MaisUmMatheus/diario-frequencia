@@ -4,11 +4,9 @@ import '../modelos/chamada.dart';
 import '../utilidades/cores.dart';
 
 // Cartão do histórico: mostra a turma e o resumo de uma chamada.
-// A data aparece acima do grupo de cartões, na tela de Histórico.
 class CartaoChamada extends StatelessWidget {
   final Chamada chamada;
 
-  // Função recebida da tela, chamada quando o professor toca no cartão.
   final VoidCallback aoTocar;
 
   const CartaoChamada({
@@ -24,7 +22,6 @@ class CartaoChamada extends StatelessWidget {
     final ausentes = chamada.totalAusentes;
 
     return Card(
-      // "clipBehavior" faz o efeito do toque respeitar os cantos redondos.
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: aoTocar,
@@ -73,7 +70,6 @@ class CartaoChamada extends StatelessWidget {
   }
 
   // Barra dividida em verde (presentes) e vermelho (ausentes).
-  // "flex" faz cada parte ocupar uma fatia do tamanho do seu total.
   Widget _montarBarra(int presentes, int ausentes) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(6),

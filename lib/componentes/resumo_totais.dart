@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../modelos/chamada.dart';
 import '../utilidades/cores.dart';
 
-// Mostra os totais de presentes, ausentes e não informados, cada um com
-// uma cor de fundo. Os números vêm prontos do modelo da chamada.
+// Totais de presentes, ausentes e não informados (R15).
+// Os números vêm prontos do modelo da chamada.
 class ResumoTotais extends StatelessWidget {
   final Chamada chamada;
 
@@ -38,9 +38,7 @@ class ResumoTotais extends StatelessWidget {
     );
   }
 
-  // Monta uma caixa colorida com o número e o nome embaixo.
   Widget _montarTotal(String nome, int total, Color fundo, Color texto) {
-    // "Expanded" divide a largura igualmente entre as três caixas.
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
@@ -58,7 +56,7 @@ class ResumoTotais extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            // Em telas estreitas, diminui o texto para caber sem cortar.
+            // Em telas estreitas, diminui o texto para caber sem cortar (R20).
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(nome, style: TextStyle(color: texto, fontSize: 14)),

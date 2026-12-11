@@ -15,7 +15,6 @@ class TelaInicial extends StatefulWidget {
 }
 
 class _TelaInicialState extends State<TelaInicial> {
-  // Estas informações decidem o que aparece na tela.
   List<Turma> _turmas = [];
   bool _carregando = true;
   bool _deuErro = false;
@@ -23,7 +22,6 @@ class _TelaInicialState extends State<TelaInicial> {
   // Aba escolhida na barra de baixo: 0 é Turmas e 1 é Histórico.
   int _abaAtual = 0;
 
-  // Roda uma única vez, quando a tela é aberta.
   @override
   void initState() {
     super.initState();
@@ -34,10 +32,8 @@ class _TelaInicialState extends State<TelaInicial> {
     try {
       final turmas = await DadosServico().carregarTurmas();
 
-      // Se a tela foi fechada durante a espera, não há o que atualizar.
       if (!mounted) return;
 
-      // "setState" avisa o Flutter que algo mudou e a tela é redesenhada.
       setState(() {
         _turmas = turmas;
         _carregando = false;
@@ -55,12 +51,10 @@ class _TelaInicialState extends State<TelaInicial> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: _montarConteudo(),
-      // A barra só aparece depois que as turmas foram carregadas.
       bottomNavigationBar: _turmas.isEmpty ? null : _montarBarra(),
     );
   }
 
-  // Escolhe o que mostrar: espera, erro ou a aba escolhida.
   Widget _montarConteudo() {
     if (_carregando) {
       return const Center(child: CircularProgressIndicator());
@@ -95,7 +89,6 @@ class _TelaInicialState extends State<TelaInicial> {
           child: NavigationBar(
             selectedIndex: _abaAtual,
             backgroundColor: Colors.white,
-            // Ao tocar em uma aba, guarda a escolha e redesenha a tela.
             onDestinationSelected: (aba) => setState(() => _abaAtual = aba),
             destinations: const [
               NavigationDestination(

@@ -14,8 +14,7 @@ class Turma {
     required this.alunos,
   });
 
-  // Cria uma turma a partir de um item da lista "turmas" do JSON.
-  // Recebe todos os alunos da escola e guarda somente os desta turma.
+  // Cria a turma a partir do JSON, guardando só os alunos dela.
   factory Turma.fromJson(Map<String, dynamic> json, List<Aluno> todosOsAlunos) {
     final id = json['id'] as String;
 
@@ -23,12 +22,10 @@ class Turma {
       id: id,
       nome: json['nome'] as String,
       turno: json['turno'] as String,
-      // "where" funciona como um filtro: só passa quem tem o id desta turma.
       alunos: todosOsAlunos.where((aluno) => aluno.turmaId == id).toList(),
     );
   }
 
-  // A quantidade é contada a partir da lista, e não escrita no JSON.
-  // Assim, o número mostrado sempre combina com os alunos da turma.
+  // Calculada a partir da lista, para sempre combinar com os alunos da turma.
   int get quantidadeDeAlunos => alunos.length;
 }

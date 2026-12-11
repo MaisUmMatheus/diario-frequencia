@@ -11,7 +11,6 @@ import 'tela_chamada.dart';
 
 // Aba Histórico: lista as chamadas salvas e permite abrir para editar.
 class TelaHistorico extends StatefulWidget {
-  // As turmas são necessárias para montar cada chamada salva.
   final List<Turma> turmas;
 
   const TelaHistorico({super.key, required this.turmas});
@@ -21,7 +20,6 @@ class TelaHistorico extends StatefulWidget {
 }
 
 class _TelaHistoricoState extends State<TelaHistorico> {
-  // Fica "null" enquanto o histórico está sendo carregado.
   List<Chamada>? _chamadas;
   bool _deuErro = false;
 
@@ -44,7 +42,6 @@ class _TelaHistoricoState extends State<TelaHistorico> {
 
   // Abre a mesma tela de Chamada, na turma e na data escolhidas.
   Future<void> _abrirChamada(Chamada chamada) async {
-    // O "await" espera o professor voltar da tela de Chamada.
     await Navigator.push(
       context,
       MaterialPageRoute(
@@ -75,7 +72,6 @@ class _TelaHistoricoState extends State<TelaHistorico> {
     );
   }
 
-  // Escolhe o que mostrar: erro, espera, histórico vazio ou a lista.
   Widget _montarConteudo() {
     final chamadas = _chamadas;
 
@@ -91,9 +87,8 @@ class _TelaHistoricoState extends State<TelaHistorico> {
       return const Text('Nenhuma chamada salva ainda.');
     }
 
-    // Monta a lista com a data acima de cada grupo de chamadas.
-    // Como a lista já vem ordenada por data, basta mostrar a data
-    // sempre que ela for diferente da chamada anterior.
+    // Agrupa por data: a lista já vem ordenada, então a data aparece
+    // sempre que mudar em relação à chamada anterior.
     final itens = <Widget>[];
     DateTime? dataAnterior;
 
@@ -110,7 +105,6 @@ class _TelaHistoricoState extends State<TelaHistorico> {
     return ListView(padding: const EdgeInsets.all(16), children: itens);
   }
 
-  // Título de um grupo, como "11/12/2026".
   Widget _montarData(DateTime data) {
     return Padding(
       padding: const EdgeInsets.only(top: 4, bottom: 8, left: 4),

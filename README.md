@@ -257,7 +257,7 @@ Limitações:
 
 ### 11/12/2026: design novo e instalação
 
-- **O que foi feito:** novo visual das três telas, barra de abas, validação da instalação no Android, no iPhone e no Windows e testes unitários das regras.
-- **Decisões tomadas:** cores em um só arquivo, uma cor por situação, aviso de alunos pendentes, histórico separado por data e nenhuma regra a mais.
+- **O que foi feito:** novo visual das três telas, barra de abas, validação da instalação no Android, no iPhone e no Windows, testes unitários das regras e revisão dos comentários do código.
+- **Decisões tomadas:** cores em um só arquivo, uma cor por situação, aviso de alunos pendentes, histórico separado por data, nenhuma regra a mais e comentários só para o propósito de cada parte e a regra que ela cumpre.
 - **Regras atendidas:** R21 e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. R20 foi conferida no celular com o design novo, e R30 foi revisada para a entrega. Testes unitários criados para R06, R07, R09, R10, R13, R14 e R26.
 - **O que ficou pendente:** nada. As limitações estão na seção "Limitações e pendências".
