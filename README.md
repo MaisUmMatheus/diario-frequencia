@@ -2,7 +2,7 @@
 
 Aplicativo web para um professor registrar e consultar a frequência dos alunos. Desenvolvido em Flutter para o teste prático da DemandaNet Educação.
 
-> **Situação atual:** em desenvolvimento. O fluxo principal funciona: escolher a turma e a data, preencher a frequência, salvar, consultar no histórico e editar. O aplicativo está publicado e foi instalado como PWA no Android e no Windows.
+> **Situação atual:** em desenvolvimento. O fluxo principal funciona: escolher a turma e a data, preencher a frequência, salvar, consultar no histórico e editar. O aplicativo está publicado e foi instalado como PWA no Android, no iPhone e no Windows.
 
 **Link do aplicativo:** https://maisummatheus.github.io/diario-frequencia/
 
@@ -129,10 +129,11 @@ Instalação validada em 11/12/2026:
 
 | Aparelho | Resultado |
 |---|---|
-| Celular Android | Instalado na tela inicial com o nome "Frequência" e o ícone do aplicativo. As chamadas continuaram salvas depois de fechar e abrir o aplicativo |
-| Computador com Windows | Instalado como aplicativo em janela própria, com atalho na área de trabalho. As chamadas continuaram salvas depois de fechar e abrir o aplicativo |
+| Celular Android, no Chrome | Instalado na tela inicial com o nome "Frequência" e o ícone do aplicativo. As chamadas continuaram salvas depois de fechar e abrir o aplicativo |
+| iPhone, com iOS, no Safari | Instalado na tela de início. O aplicativo abriu corretamente e todas as funcionalidades funcionaram |
+| Computador com Windows, no Chrome | Instalado como aplicativo em janela própria, com atalho na área de trabalho. As chamadas continuaram salvas depois de fechar e abrir o aplicativo |
 
-Navegador utilizado: a confirmar.
+Navegadores utilizados: Chrome no Android e no Windows, e Safari no iPhone.
 
 Para instalar, abra o link do aplicativo e siga o caminho do seu aparelho:
 
@@ -174,8 +175,9 @@ Verificações feitas no navegador com o apoio do Claude Code, exceto quando ind
 | 10/12/2026 | Nome e ícones do aplicativo, no servidor local | Corretos nos tamanhos declarados |
 | 10/12/2026 | Link publicado: salvar uma chamada, atualizar a página e abrir o histórico | Funcionou, com os dados salvos |
 | 10/12/2026 | Abrir o endereço com `http` | Foi levado para o HTTPS |
-| 11/12/2026 | Instalação no Android (teste feito por mim) | Nome, ícone e dados salvos corretos |
-| 11/12/2026 | Instalação no Windows (teste feito por mim) | Janela própria, atalho e dados salvos corretos |
+| 11/12/2026 | Instalação no Android, no Chrome (teste feito por mim) | Nome, ícone e dados salvos corretos |
+| 11/12/2026 | Instalação no iPhone, com iOS, no Safari | Abriu corretamente, com todas as funcionalidades |
+| 11/12/2026 | Instalação no Windows, no Chrome (teste feito por mim) | Janela própria, atalho e dados salvos corretos |
 | 11/12/2026 | Design novo: marcar, salvar, pendências e justificativa | Mesmas regras de antes, com o visual novo |
 | 11/12/2026 | Design novo em 320, 375 e 1280 pixels | Sem cortes e sem rolagem horizontal |
 | 11/12/2026 | Leitura dos dados falhando, no histórico e na chamada | Mostrou o erro e não deixou salvar por cima |
@@ -189,7 +191,6 @@ Também foram executados `flutter analyze`, sem problemas encontrados, e `flutte
 Pendências:
 
 - Conferir o design novo em um celular real
-- Informar o navegador usado na instalação
 - Teste da mensagem exibida quando o arquivo de turmas não pode ser carregado
 
 Limitações:
@@ -224,7 +225,7 @@ Limitações:
 
 ### 11/12/2026: design novo e instalação
 
-- **O que foi feito:** novo visual das três telas, barra de abas e validação da instalação no Android e no Windows.
+- **O que foi feito:** novo visual das três telas, barra de abas e validação da instalação no Android, no iPhone e no Windows.
 - **Decisões tomadas:** cores em um só arquivo, uma cor por situação, aviso de alunos pendentes, histórico separado por data e nenhuma regra a mais.
 - **Regras atendidas:** R21 e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. Em parte: R20 (falta conferir o design novo no celular).
 - **O que ficou pendente:** os itens da seção "Limitações e pendências".
