@@ -1,12 +1,12 @@
 {
-    "name": "diario_frequencia",
-    "short_name": "diario_frequencia",
+    "name": "Diário de frequência",
+    "short_name": "Frequência",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#000000",
+    "theme_color": "#3F51B5",
+    "description": "Registro e consulta da frequência dos alunos por turma e data.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

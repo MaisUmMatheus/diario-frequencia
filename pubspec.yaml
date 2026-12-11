@@ -1,5 +1,5 @@
 name: diario_frequencia
-description: "A new Flutter project."
+description: "Registro e consulta da frequência dos alunos por turma e data."
 publish_to: 'none'
 version: 0.1.0+1
 
