@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Guarda as chamadas no armazenamento do navegador.
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
