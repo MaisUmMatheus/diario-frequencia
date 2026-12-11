@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'telas/tela_turmas.dart';
+import 'telas/tela_inicial.dart';
 import 'utilidades/cores.dart';
 
 // O aplicativo começa a ser executado aqui.
@@ -35,7 +35,7 @@ class DiarioFrequenciaApp extends StatelessWidget {
       // Deixa em português os textos do próprio Flutter, como o calendário.
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales: const [Locale('pt', 'BR')],
-      home: const TelaTurmas(),
+      home: const TelaInicial(),
     );
   }
 }

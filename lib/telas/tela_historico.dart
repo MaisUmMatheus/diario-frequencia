@@ -9,7 +9,7 @@ import '../utilidades/cores.dart';
 import '../utilidades/formatar_data.dart';
 import 'tela_chamada.dart';
 
-// Tela que lista as chamadas salvas e permite abrir para editar.
+// Aba Histórico: lista as chamadas salvas e permite abrir para editar.
 class TelaHistorico extends StatefulWidget {
   // As turmas são necessárias para montar cada chamada salva.
   final List<Turma> turmas;
@@ -59,24 +59,19 @@ class _TelaHistoricoState extends State<TelaHistorico> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          const Cabecalho(
-            titulo: 'Histórico',
-            textoAbaixo: 'Chamadas salvas',
-            mostrarVoltar: true,
-          ),
-          Expanded(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 700),
-                child: _montarConteudo(),
-              ),
+    // É uma aba da tela inicial, que já tem a barra de baixo.
+    return Column(
+      children: [
+        const Cabecalho(titulo: 'Histórico', textoAbaixo: 'Chamadas salvas'),
+        Expanded(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 700),
+              child: _montarConteudo(),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
