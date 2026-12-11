@@ -2,7 +2,7 @@
 
 Aplicativo web para um professor registrar e consultar a frequência dos alunos. Desenvolvido em Flutter para o teste prático da DemandaNet Educação.
 
-> **Situação atual:** em desenvolvimento. O fluxo principal funciona: escolher a turma e a data, preencher a frequência, salvar, consultar no histórico e editar. O aplicativo está publicado e foi instalado como PWA no Android, no iPhone e no Windows.
+> **Situação atual:** concluído para a entrega. O fluxo principal funciona: escolher a turma e a data, preencher a frequência, salvar, consultar no histórico e editar. O aplicativo está publicado e foi instalado como PWA no Android, no iPhone e no Windows.
 
 **Link do aplicativo:** https://maisummatheus.github.io/diario-frequencia/
 
@@ -140,6 +140,7 @@ Para instalar, abra o link do aplicativo e siga o caminho do seu aparelho:
 
 - **Computador, no Chrome:** botão de instalar, no fim da barra de endereço. Se ele não aparecer, menu ⋮, "Transmitir, salvar e compartilhar" e "Instalar página como app".
 - **Android, no Chrome:** menu e depois "Instalar app" ou "Adicionar à tela inicial".
+- **Computador, no Microsoft Edge:** botão de instalar na barra de endereço, ou menu ···, "Aplicativos" e "Instalar este site como um aplicativo".
 - **iPhone, no Safari:** "Compartilhar" e depois "Adicionar à Tela de Início".
 
 O aplicativo precisa de internet para abrir. O funcionamento offline está fora do escopo do teste.
@@ -155,9 +156,11 @@ Foi utilizado o Claude Code, da Anthropic. Ele ajudou a:
 - testar o aplicativo no navegador;
 - escrever este README e organizar os commits.
 
+As decisões de escopo, nome, ícone e design e a aprovação de cada parte foram minhas. As regras de trabalho com a IA e a lista de regras do teste foram definidas antes de começar o código.
+
 ## Verificações manuais
 
-Verificações feitas no navegador com o apoio do Claude Code, exceto quando indicado.
+Verificações feitas no navegador com o apoio do Claude Code, exceto as marcadas como "teste feito por mim" ou "teste em aparelho real".
 
 | Data | O que foi verificado | Resultado |
 |---|---|---|
@@ -169,7 +172,7 @@ Verificações feitas no navegador com o apoio do Claude Code, exceto quando ind
 | 10/12/2026 | Justificativa vazia ou só com espaços | Não salvou |
 | 10/12/2026 | Salvar uma chamada completa | Mostrou a confirmação |
 | 10/12/2026 | Atualizar a página depois de salvar | Os dados continuaram salvos |
-| 10/12/2026 | Fechar e abrir o aplicativo de novo no Chrome (teste feito por mim) | Os dados continuaram salvos |
+| 10/12/2026 | Fechar o Chrome e abrir o endereço de novo (teste feito por mim) | Os dados continuaram salvos |
 | 10/12/2026 | Falha de armazenamento simulada | Avisou o problema, sem mostrar sucesso |
 | 10/12/2026 | Abrir e editar uma chamada pelo histórico | Atualizou o resumo, sem duplicar a chamada |
 | 10/12/2026 | Larguras de celular e de computador, entre 320 e 1280 pixels | Sem cortes e sem rolagem horizontal |
@@ -177,13 +180,14 @@ Verificações feitas no navegador com o apoio do Claude Code, exceto quando ind
 | 10/12/2026 | Link publicado: salvar uma chamada, atualizar a página e abrir o histórico | Funcionou, com os dados salvos |
 | 10/12/2026 | Abrir o endereço com `http` | Foi levado para o HTTPS |
 | 11/12/2026 | Instalação no Android, no Chrome (teste feito por mim) | Nome, ícone e dados salvos corretos |
-| 11/12/2026 | Instalação no iPhone, com iOS, no Safari | Abriu corretamente, com todas as funcionalidades |
+| 11/12/2026 | Instalação no iPhone, com iOS, no Safari (teste em aparelho real) | Abriu corretamente, com todas as funcionalidades |
 | 11/12/2026 | Instalação no Windows, no Chrome (teste feito por mim) | Janela própria, atalho e dados salvos corretos |
 | 11/12/2026 | Instalação no Windows, no Microsoft Edge (teste feito por mim) | Tudo funcionou normalmente |
 | 11/12/2026 | Design novo: marcar, salvar, pendências e justificativa | Mesmas regras de antes, com o visual novo |
 | 11/12/2026 | Design novo em 320, 375 e 1280 pixels | Sem cortes e sem rolagem horizontal |
 | 11/12/2026 | Leitura dos dados falhando, no histórico e na chamada | Mostrou o erro e não deixou salvar por cima |
 | 11/12/2026 | Design novo no aplicativo instalado, no celular Android e no computador (teste feito por mim) | Atualizou depois de fechar e abrir o aplicativo, e tudo funcionou normalmente |
+| 11/12/2026 | Arquivo de turmas bloqueado no Chrome, pelas ferramentas do desenvolvedor (teste feito por mim) | Mostrou "Não foi possível carregar as turmas." sem travar o aplicativo |
 
 As larguras foram simuladas no computador e conferidas em um celular Android real, com o design novo.
 
@@ -193,13 +197,14 @@ Também foram executados `flutter analyze`, sem problemas encontrados, e `flutte
 
 Pendências:
 
-- Teste da mensagem exibida quando o arquivo de turmas não pode ser carregado
+- Nenhuma.
 
 Limitações:
 
 - As chamadas ficam somente no navegador e no aparelho em que foram salvas. A sincronização está fora do escopo do teste.
 - Limpar os dados do navegador apaga as chamadas.
 - Marcações não salvas são perdidas ao mudar a data ou sair da tela. O teste não exige salvamento automático.
+- Não há testes automatizados. O teste os considera opcionais, e as regras foram verificadas manualmente, como registrado acima.
 - A ordem alfabética é simples: um nome iniciado por letra acentuada apareceria no fim da lista. Nenhum nome dos dados atuais começa assim.
 
 ## Histórico de sessões
@@ -229,5 +234,5 @@ Limitações:
 
 - **O que foi feito:** novo visual das três telas, barra de abas e validação da instalação no Android, no iPhone e no Windows.
 - **Decisões tomadas:** cores em um só arquivo, uma cor por situação, aviso de alunos pendentes, histórico separado por data e nenhuma regra a mais.
-- **Regras atendidas:** R21 e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. R20 foi conferida no celular com o design novo.
-- **O que ficou pendente:** os itens da seção "Limitações e pendências".
+- **Regras atendidas:** R21 e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. R20 foi conferida no celular com o design novo, e R30 foi revisada para a entrega.
+- **O que ficou pendente:** nada. As limitações estão na seção "Limitações e pendências".
