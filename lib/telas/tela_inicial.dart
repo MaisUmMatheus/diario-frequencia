@@ -79,20 +79,38 @@ class _TelaInicialState extends State<TelaInicial> {
     return TelaTurmas(turmas: _turmas);
   }
 
+  // Barra de baixo com as abas. No computador, os botões ficam na mesma
+  // largura do conteúdo, em vez de irem para os cantos da tela.
   Widget _montarBarra() {
-    return NavigationBar(
-      selectedIndex: _abaAtual,
-      backgroundColor: Colors.white,
-      // Ao tocar em uma aba, guarda a escolha e redesenha a tela.
-      onDestinationSelected: (aba) => setState(() => _abaAtual = aba),
-      destinations: const [
-        NavigationDestination(
-          icon: Icon(Icons.groups_outlined),
-          selectedIcon: Icon(Icons.groups),
-          label: 'Turmas',
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(top: BorderSide(color: Color(0xFFE1E3EC))),
+      ),
+      child: Center(
+        // Faz a barra ter só a altura dos botões, e não a tela toda.
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 700),
+          child: NavigationBar(
+            selectedIndex: _abaAtual,
+            backgroundColor: Colors.white,
+            // Ao tocar em uma aba, guarda a escolha e redesenha a tela.
+            onDestinationSelected: (aba) => setState(() => _abaAtual = aba),
+            destinations: const [
+              NavigationDestination(
+                icon: Icon(Icons.groups_outlined),
+                selectedIcon: Icon(Icons.groups),
+                label: 'Turmas',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.history),
+                label: 'Histórico',
+              ),
+            ],
+          ),
         ),
-        NavigationDestination(icon: Icon(Icons.history), label: 'Histórico'),
-      ],
+      ),
     );
   }
 }
