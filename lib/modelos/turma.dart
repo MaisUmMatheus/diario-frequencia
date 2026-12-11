@@ -16,10 +16,7 @@ class Turma {
 
   // Cria uma turma a partir de um item da lista "turmas" do JSON.
   // Recebe todos os alunos da escola e guarda somente os desta turma.
-  factory Turma.fromJson(
-    Map<String, dynamic> json,
-    List<Aluno> todosOsAlunos,
-  ) {
+  factory Turma.fromJson(Map<String, dynamic> json, List<Aluno> todosOsAlunos) {
     final id = json['id'] as String;
 
     return Turma(

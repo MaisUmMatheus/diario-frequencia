@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../componentes/cabecalho.dart';
 import '../componentes/linha_aluno.dart';
 import '../componentes/resumo_totais.dart';
 import '../modelos/chamada.dart';
 import '../modelos/turma.dart';
 import '../servicos/chamada_servico.dart';
+import '../utilidades/cores.dart';
 import '../utilidades/formatar_data.dart';
 
 // Tela onde o professor informa a situação de cada aluno da turma.
@@ -118,39 +120,54 @@ class _TelaChamadaState extends State<TelaChamada> {
     final chamada = _chamada;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Chamada')),
       // O botão fica na barra de baixo para os avisos aparecerem acima dele.
       bottomNavigationBar: chamada == null ? null : _montarBotaoSalvar(chamada),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 700),
-          child: Column(
-            children: [
-              // Esta parte fica fixa no topo, para os totais não sumirem.
-              Padding(
-                padding: const EdgeInsets.all(16),
+      body: Column(
+        children: [
+          Cabecalho(
+            titulo: widget.turma.nome,
+            textoAbaixo: widget.turma.turno,
+            mostrarVoltar: true,
+            acao: _montarBotaoData(),
+          ),
+          Expanded(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 700),
                 child: Column(
                   children: [
-                    Text(
-                      '${widget.turma.nome} - ${widget.turma.turno}',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      onPressed: _escolherData,
-                      icon: const Icon(Icons.calendar_today),
-                      label: Text('Data: ${formatarData(_data)}'),
-                    ),
-                    const SizedBox(height: 12),
-                    if (chamada != null) ResumoTotais(chamada: chamada),
+                    // Os totais ficam fixos no topo, para não sumirem.
+                    if (chamada != null)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                        child: ResumoTotais(chamada: chamada),
+                      ),
+                    // A lista ocupa o resto da altura e rola sozinha.
+                    Expanded(child: _montarLista(chamada)),
                   ],
                 ),
               ),
-              // A lista ocupa o resto da altura e rola sozinha.
-              Expanded(child: _montarLista(chamada)),
-            ],
+            ),
           ),
-        ),
+        ],
+      ),
+    );
+  }
+
+  // Botão branco do cabeçalho, que mostra a data e abre o calendário.
+  Widget _montarBotaoData() {
+    return FilledButton.icon(
+      onPressed: _escolherData,
+      style: FilledButton.styleFrom(
+        backgroundColor: Colors.white,
+        foregroundColor: Cores.azul,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      icon: const Icon(Icons.calendar_month),
+      // O leitor de tela fala "Data da chamada" antes da data.
+      label: Text(
+        formatarData(_data),
+        semanticsLabel: 'Data da chamada: ${formatarData(_data)}',
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../componentes/cabecalho.dart';
 import '../componentes/cartao_chamada.dart';
 import '../modelos/chamada.dart';
 import '../modelos/turma.dart';
@@ -57,12 +58,22 @@ class _TelaHistoricoState extends State<TelaHistorico> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Histórico')),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 700),
-          child: _montarConteudo(),
-        ),
+      body: Column(
+        children: [
+          const Cabecalho(
+            titulo: 'Histórico',
+            textoAbaixo: 'Chamadas salvas',
+            mostrarVoltar: true,
+          ),
+          Expanded(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 700),
+                child: _montarConteudo(),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

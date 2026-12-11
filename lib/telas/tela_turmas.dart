@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../componentes/cabecalho.dart';
 import '../componentes/cartao_turma.dart';
 import '../modelos/turma.dart';
 import '../servicos/dados_servico.dart';
@@ -66,25 +67,31 @@ class _TelaTurmasState extends State<TelaTurmas> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Turmas'),
-        actions: [
-          // Só aparece depois que as turmas foram carregadas.
-          if (_turmas.isNotEmpty)
-            TextButton.icon(
-              onPressed: _abrirHistorico,
-              icon: const Icon(Icons.history),
-              label: const Text('Histórico'),
+      body: Column(
+        children: [
+          Cabecalho(
+            titulo: 'Turmas',
+            acao: _turmas.isEmpty
+                ? null
+                // Só aparece depois que as turmas foram carregadas.
+                : TextButton.icon(
+                    onPressed: _abrirHistorico,
+                    style: TextButton.styleFrom(foregroundColor: Colors.white),
+                    icon: const Icon(Icons.history),
+                    label: const Text('Histórico'),
+                  ),
+          ),
+          Expanded(
+            child: Center(
+              // No computador, limita a largura para o conteúdo não esticar.
+              // No celular, ocupa a largura disponível.
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 700),
+                child: _montarConteudo(),
+              ),
             ),
+          ),
         ],
-      ),
-      body: Center(
-        // No computador, limita a largura para o conteúdo não esticar demais.
-        // No celular, ocupa a largura disponível.
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 700),
-          child: _montarConteudo(),
-        ),
       ),
     );
   }
