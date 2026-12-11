@@ -1,0 +1,41 @@
+{
+  "turmas": [
+    { "id": "T01", "nome": "1º ano A", "turno": "Manhã" },
+    { "id": "T02", "nome": "2º ano A", "turno": "Manhã" },
+    { "id": "T03", "nome": "3º ano B", "turno": "Tarde" }
+  ],
+  "alunos": [
+    { "id": "A01", "nome": "Mariana Lopes", "turmaId": "T01" },
+    { "id": "A02", "nome": "Bruno Tavares", "turmaId": "T01" },
+    { "id": "A03", "nome": "Helena Duarte", "turmaId": "T01" },
+    { "id": "A04", "nome": "Caio Figueira", "turmaId": "T01" },
+    { "id": "A05", "nome": "Sofia Brandão", "turmaId": "T01" },
+    { "id": "A06", "nome": "Davi Monteiro", "turmaId": "T01" },
+    { "id": "A07", "nome": "Alice Pacheco", "turmaId": "T01" },
+    { "id": "A08", "nome": "Rafael Siqueira", "turmaId": "T01" },
+    { "id": "A09", "nome": "Laura Bastos", "turmaId": "T01" },
+    { "id": "A10", "nome": "Gustavo Peixoto", "turmaId": "T01" },
+
+    { "id": "A11", "nome": "Nicole Arantes", "turmaId": "T02" },
+    { "id": "A12", "nome": "Eduardo Vilela", "turmaId": "T02" },
+    { "id": "A13", "nome": "Beatriz Camargo", "turmaId": "T02" },
+    { "id": "A14", "nome": "Tiago Rezende", "turmaId": "T02" },
+    { "id": "A15", "nome": "Isabela Furtado", "turmaId": "T02" },
+    { "id": "A16", "nome": "Felipe Guedes", "turmaId": "T02" },
+    { "id": "A17", "nome": "Yasmin Queiroz", "turmaId": "T02" },
+    { "id": "A18", "nome": "Arthur Valente", "turmaId": "T02" },
+    { "id": "A19", "nome": "Clara Novaes", "turmaId": "T02" },
+    { "id": "A20", "nome": "Leonardo Pires", "turmaId": "T02" },
+
+    { "id": "A21", "nome": "Vitor Sampaio", "turmaId": "T03" },
+    { "id": "A22", "nome": "Amanda Teles", "turmaId": "T03" },
+    { "id": "A23", "nome": "Igor Meireles", "turmaId": "T03" },
+    { "id": "A24", "nome": "Paula Coutinho", "turmaId": "T03" },
+    { "id": "A25", "nome": "Daniel Amaral", "turmaId": "T03" },
+    { "id": "A26", "nome": "Renata Bittencourt", "turmaId": "T03" },
+    { "id": "A27", "nome": "Fernanda Leal", "turmaId": "T03" },
+    { "id": "A28", "nome": "Otávio Barreto", "turmaId": "T03" },
+    { "id": "A29", "nome": "Joana Vasques", "turmaId": "T03" },
+    { "id": "A30", "nome": "Murilo Esteves", "turmaId": "T03" }
+  ]
+}

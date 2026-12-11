@@ -17,3 +17,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Arquivos que vão junto com o aplicativo.
+  assets:
+    - assets/dados.json
