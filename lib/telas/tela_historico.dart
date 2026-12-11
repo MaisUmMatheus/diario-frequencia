@@ -5,6 +5,8 @@ import '../componentes/cartao_chamada.dart';
 import '../modelos/chamada.dart';
 import '../modelos/turma.dart';
 import '../servicos/chamada_servico.dart';
+import '../utilidades/cores.dart';
+import '../utilidades/formatar_data.dart';
 import 'tela_chamada.dart';
 
 // Tela que lista as chamadas salvas e permite abrir para editar.
@@ -94,15 +96,33 @@ class _TelaHistoricoState extends State<TelaHistorico> {
       return const Text('Nenhuma chamada salva ainda.');
     }
 
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        for (final chamada in chamadas)
-          CartaoChamada(
-            chamada: chamada,
-            aoTocar: () => _abrirChamada(chamada),
-          ),
-      ],
+    // Monta a lista com a data acima de cada grupo de chamadas.
+    // Como a lista já vem ordenada por data, basta mostrar a data
+    // sempre que ela for diferente da chamada anterior.
+    final itens = <Widget>[];
+    DateTime? dataAnterior;
+
+    for (final chamada in chamadas) {
+      if (chamada.data != dataAnterior) {
+        itens.add(_montarData(chamada.data));
+        dataAnterior = chamada.data;
+      }
+      itens.add(
+        CartaoChamada(chamada: chamada, aoTocar: () => _abrirChamada(chamada)),
+      );
+    }
+
+    return ListView(padding: const EdgeInsets.all(16), children: itens);
+  }
+
+  // Título de um grupo, como "11/12/2026".
+  Widget _montarData(DateTime data) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, bottom: 8, left: 4),
+      child: Text(
+        formatarData(data),
+        style: const TextStyle(fontSize: 16, color: Cores.textoClaro),
+      ),
     );
   }
 }
