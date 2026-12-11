@@ -183,8 +183,9 @@ Verificações feitas no navegador com o apoio do Claude Code, exceto quando ind
 | 11/12/2026 | Design novo: marcar, salvar, pendências e justificativa | Mesmas regras de antes, com o visual novo |
 | 11/12/2026 | Design novo em 320, 375 e 1280 pixels | Sem cortes e sem rolagem horizontal |
 | 11/12/2026 | Leitura dos dados falhando, no histórico e na chamada | Mostrou o erro e não deixou salvar por cima |
+| 11/12/2026 | Design novo no aplicativo instalado, no celular Android e no computador (teste feito por mim) | Atualizou depois de fechar e abrir o aplicativo, e tudo funcionou normalmente |
 
-As larguras foram simuladas no computador. O design antigo foi usado em um celular Android real; falta conferir o design novo nele.
+As larguras foram simuladas no computador e conferidas em um celular Android real, com o design novo.
 
 Também foram executados `flutter analyze`, sem problemas encontrados, e `flutter build web`, concluído sem erros.
 
@@ -192,7 +193,6 @@ Também foram executados `flutter analyze`, sem problemas encontrados, e `flutte
 
 Pendências:
 
-- Conferir o design novo em um celular real
 - Teste da mensagem exibida quando o arquivo de turmas não pode ser carregado
 
 Limitações:
@@ -229,5 +229,5 @@ Limitações:
 
 - **O que foi feito:** novo visual das três telas, barra de abas e validação da instalação no Android, no iPhone e no Windows.
 - **Decisões tomadas:** cores em um só arquivo, uma cor por situação, aviso de alunos pendentes, histórico separado por data e nenhuma regra a mais.
-- **Regras atendidas:** R21 e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. Em parte: R20 (falta conferir o design novo no celular).
+- **Regras atendidas:** R21 e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. R20 foi conferida no celular com o design novo.
 - **O que ficou pendente:** os itens da seção "Limitações e pendências".
