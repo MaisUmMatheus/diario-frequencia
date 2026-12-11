@@ -132,8 +132,9 @@ Instalação validada em 11/12/2026:
 | Celular Android, no Chrome | Instalado na tela inicial com o nome "Frequência" e o ícone do aplicativo. As chamadas continuaram salvas depois de fechar e abrir o aplicativo |
 | iPhone, com iOS, no Safari | Instalado na tela de início. O aplicativo abriu corretamente e todas as funcionalidades funcionaram |
 | Computador com Windows, no Chrome | Instalado como aplicativo em janela própria, com atalho na área de trabalho. As chamadas continuaram salvas depois de fechar e abrir o aplicativo |
+| Computador com Windows, no Microsoft Edge | Instalado como aplicativo. Tudo funcionou normalmente |
 
-Navegadores utilizados: Chrome no Android e no Windows, e Safari no iPhone.
+Navegadores utilizados: Chrome no Android e no Windows, Microsoft Edge no Windows e Safari no iPhone.
 
 Para instalar, abra o link do aplicativo e siga o caminho do seu aparelho:
 
@@ -178,6 +179,7 @@ Verificações feitas no navegador com o apoio do Claude Code, exceto quando ind
 | 11/12/2026 | Instalação no Android, no Chrome (teste feito por mim) | Nome, ícone e dados salvos corretos |
 | 11/12/2026 | Instalação no iPhone, com iOS, no Safari | Abriu corretamente, com todas as funcionalidades |
 | 11/12/2026 | Instalação no Windows, no Chrome (teste feito por mim) | Janela própria, atalho e dados salvos corretos |
+| 11/12/2026 | Instalação no Windows, no Microsoft Edge (teste feito por mim) | Tudo funcionou normalmente |
 | 11/12/2026 | Design novo: marcar, salvar, pendências e justificativa | Mesmas regras de antes, com o visual novo |
 | 11/12/2026 | Design novo em 320, 375 e 1280 pixels | Sem cortes e sem rolagem horizontal |
 | 11/12/2026 | Leitura dos dados falhando, no histórico e na chamada | Mostrou o erro e não deixou salvar por cima |
