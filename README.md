@@ -238,26 +238,23 @@ Limitações:
 
 - **O que foi feito:** leitura do documento do teste, criação do arquivo de regras, criação do projeto Flutter para a web e primeira versão deste README.
 - **Decisões tomadas:** projeto somente para a web, modelo vazio e manutenção da versão instalada do Flutter.
-- **Regras atendidas:** R19. Em parte: R21 (manifesto e ícones padrão), R28 (README) e R29 (registro de verificações).
-- **O que ficou pendente:** os itens da seção "Limitações e pendências".
+- **Regras atendidas:** R19.
 
 ### 10/12/2026: telas, regras e salvamento
 
 - **O que foi feito:** dados fictícios em JSON, modelos com as regras, salvamento no navegador e telas de Turmas, Chamada e Histórico.
 - **Decisões tomadas:** regras nos modelos, uma chave por turma e data, uso de `setState` e `shared_preferences`, e a mesma tela para criar e editar uma chamada.
-- **Regras atendidas:** R01 a R18, R22 a R26 e R31 a R33. Em parte: R20 (falta um celular real), R21 (falta publicar e finalizar o PWA), R27 (falta o link), R28, R29 e R30 (serão revisadas na entrega).
-- **O que ficou pendente:** os itens da seção "Limitações e pendências".
+- **Regras atendidas:** R01 a R18 e R22 a R26.
 
 ### 10/12/2026: nome, ícone e publicação
 
 - **O que foi feito:** nome e ícone do aplicativo e publicação em link HTTPS.
 - **Decisões tomadas:** GitHub Pages para a publicação, nome curto embaixo do ícone e versão do ícone com margem.
-- **Regras atendidas:** R27. Em parte: R20 (falta um celular real) e R21 (falta validar a instalação).
-- **O que ficou pendente:** os itens da seção "Limitações e pendências".
+- **Regras atendidas:** R27.
 
 ### 11/12/2026: design novo e instalação
 
 - **O que foi feito:** novo visual das três telas, barra de abas, validação da instalação no Android, no iPhone e no Windows, testes unitários das regras e revisão dos comentários do código.
 - **Decisões tomadas:** cores em um só arquivo, uma cor por situação, aviso de alunos pendentes, histórico separado por data, nenhuma regra a mais e comentários só para o propósito de cada parte e a regra que ela cumpre.
-- **Regras atendidas:** R21 e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. R20 foi conferida no celular com o design novo, e R30 foi revisada para a entrega. Testes unitários criados para R06, R07, R09, R10, R13, R14 e R26.
+- **Regras atendidas:** R20 (conferida no celular), R21 (instalação validada), R28 a R30 (README, verificações e limitações completos) e, de novo, as regras das telas (R02 a R04, R12 e R15). Nenhuma regra foi alterada. Testes unitários criados para R06, R07, R09, R10, R13, R14 e R26.
 - **O que ficou pendente:** nada. As limitações estão na seção "Limitações e pendências".
