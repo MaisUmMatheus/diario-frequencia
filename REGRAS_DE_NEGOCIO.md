@@ -55,11 +55,6 @@ Este arquivo contém somente o que está no PDF. A seção de origem aparece ent
 
 - **R27** (seção 7): São entregues o link do aplicativo publicado e o código-fonte, em repositório acessível à avaliação ou arquivo ZIP, sem senhas, tokens ou credenciais.
 - **R28** (seções 1, 5 e 7): O README informa: versão do Flutter, passos para executar e gerar a versão web, bibliotecas principais, decisões técnicas, validação da instalação PWA (navegador utilizado e como instalar), uso de IA e limitações ou pendências.
-- **R29** (seção 7): A entrega inclui um registro breve do que foi verificado manualmente. Testes automatizados são opcionais.
+- **R29** (seção 7): A entrega inclui um registro breve do que foi verificado manualmente. Testes automatizados.
 - **R30** (seção 8): Se alguma funcionalidade ficar pendente, a limitação é descrita na entrega.
 
-## Fora do escopo
-
-- **R31** (seções 2 e 5): Não fazem parte do escopo: login, cadastro de usuários, permissões, notificações, relatórios em PDF, publicação em lojas, sincronização entre dispositivos e funcionamento sem internet.
-- **R32** (seção 5): Não é necessário cadastrar, excluir ou transferir alunos e turmas.
-- **R33** (seção 5): Não é necessário backend, API, banco remoto ou integração com sistemas existentes.
