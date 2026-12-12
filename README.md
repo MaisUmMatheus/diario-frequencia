@@ -159,11 +159,10 @@ O aplicativo precisa de internet para abrir. O funcionamento offline está fora 
 
 Foi utilizado o Claude Code, da Anthropic. Ele ajudou a:
 
-- ler o documento do teste e organizar as regras em `REGRAS_DE_NEGOCIO.md`;
-- criar a base do projeto e verificar o ambiente;
-- pesquisar os requisitos de instalação de um PWA;
-- escrever o código, em partes pequenas, com explicação de cada parte;
-- testar o aplicativo no navegador;
+- organização das regras do documento do teste;
+- criação da base do projeto e na configuração do ambiente;
+- pesquisa dos requisitos de instalação de um PWA;
+- implementação do código, etapa por etapa, revisada por mim;
 - escrever este README e organizar os commits.
 
 As decisões de escopo, nome, ícone e design e a aprovação de cada parte foram minhas. As regras de trabalho com a IA e a lista de regras do teste foram definidas antes de começar o código.
